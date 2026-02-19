@@ -3,6 +3,7 @@ import { HttpClient } from '@angular/common/http';
 
 import { tap } from 'rxjs/operators';
 import { environment } from '../../../environments/environment';
+import { BehaviorSubject } from 'rxjs/internal/BehaviorSubject';
 
 type LoginResponse = { token: string };
 
@@ -11,6 +12,8 @@ export class AuthService {
   private readonly tokenKey = 'kata_token';
 
   constructor(private http: HttpClient) {}
+
+  private authState = new BehaviorSubject<boolean>(this.isLoggedIn());
 
   register(payload: { name: string; email: string; password: string }) {
     return this.http.post(`${environment.apiUrl}/auth/register`, payload);
@@ -26,13 +29,15 @@ export class AuthService {
     return this.http.get(`${environment.apiUrl}/me`);
   }
 
-  logout() {
-    localStorage.removeItem(this.tokenKey);
-  }
-
   setToken(token: string) {
-    localStorage.setItem(this.tokenKey, token);
-  }
+  localStorage.setItem(this.tokenKey, token);
+  this.authState.next(true);
+}
+
+logout() {
+  localStorage.removeItem(this.tokenKey);
+  this.authState.next(false);
+}
 
   getToken(): string | null {
     return localStorage.getItem(this.tokenKey);
