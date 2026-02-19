@@ -1,0 +1,15 @@
+<h2>Catálogo</h2>
+
+<div *ngIf="error">{{ error }}</div>
+
+<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;">
+  <div *ngFor="let p of products" style="border:1px solid #ddd;padding:12px;border-radius:12px;">
+    <img [src]="p.image_url" alt="" style="width:100%;height:140px;object-fit:cover;border-radius:10px;" />
+    <h3>{{ p.name }}</h3>
+    <p>{{ p.description }}</p>
+    <p><b>${{ p.price }}</b> — Stock: {{ p.stock }}</p>
+
+    <button (click)="add(p)" [disabled]="p.stock <= 0">Agregar</button>
+    <a [routerLink]="['/products', p.id]" style="margin-left:10px;">Ver detalle</a>
+  </div>
+</div>

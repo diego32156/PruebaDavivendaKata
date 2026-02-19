@@ -1,0 +1,17 @@
+<h2>Mis órdenes</h2>
+
+<p *ngIf="loading">Cargando...</p>
+<p *ngIf="error" style="color:#b00020;">{{ error }}</p>
+
+<div *ngIf="!loading && orders.length === 0">
+  No tienes órdenes todavía.
+</div>
+
+<div style="display:grid;gap:12px;max-width:700px;">
+  <div *ngFor="let o of orders" style="border:1px solid #ddd;padding:12px;border-radius:12px;">
+    <div><b>Orden #{{ o.id }}</b> — {{ o.status }}</div>
+    <div>Total: {{ o.total | currency:'COP':'symbol':'1.0-0' }}</div>
+    <div>Dirección: {{ o.address }}</div>
+    <div>Fecha: {{ o.created_at | date:'medium' }}</div>
+  </div>
+</div>

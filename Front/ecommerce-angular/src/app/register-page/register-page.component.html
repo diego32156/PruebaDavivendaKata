@@ -1,0 +1,20 @@
+<h2>Registro</h2>
+
+<form (ngSubmit)="submit()" style="max-width:420px;display:flex;flex-direction:column;gap:12px;">
+  <label>Nombre</label>
+  <input [(ngModel)]="name" name="name" placeholder="Tu nombre" required />
+
+  <label>Email</label>
+  <input type="email" [(ngModel)]="email" name="email" placeholder="correo@ejemplo.com" required />
+
+  <label>Password</label>
+  <input type="password" [(ngModel)]="password" name="password" placeholder="Mínimo 6 caracteres" required />
+
+  <button type="submit" [disabled]="loading">
+    {{ loading ? 'Registrando...' : 'Crear cuenta' }}
+  </button>
+
+  <p *ngIf="error" style="color:#b00020;">{{ error }}</p>
+
+  <p>¿Ya tienes cuenta? <a routerLink="/login">Inicia sesión</a></p>
+</form>

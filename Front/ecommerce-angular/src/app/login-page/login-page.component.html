@@ -1,0 +1,18 @@
+<h2>Iniciar sesión</h2>
+
+<form (ngSubmit)="submit()" style="max-width:420px;display:flex;flex-direction:column;gap:12px;">
+  <label>Email</label>
+  <input type="email" [(ngModel)]="email" name="email" placeholder="correo@ejemplo.com" required />
+
+  <label>Password</label>
+  <input type="password" [(ngModel)]="password" name="password" placeholder="******" required />
+
+  <button type="submit" [disabled]="loading">
+    {{ loading ? 'Ingresando...' : 'Ingresar' }}
+  </button>
+
+  <p *ngIf="error" style="color:#b00020;">{{ error }}</p>
+
+  <p>¿No tienes cuenta? <a routerLink="/register">Regístrate</a></p>
+</form>
+

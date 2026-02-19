@@ -1,0 +1,18 @@
+<h2>Checkout</h2>
+
+<div *ngIf="items().length === 0">No hay productos en el carrito</div>
+
+<ul>
+  <li *ngFor="let i of items()">
+    {{ i.product.name }} x {{ i.qty }} = ${{ i.product.price * i.qty }}
+  </li>
+</ul>
+
+<p><b>Total:</b> ${{ total() }}</p>
+
+<label>Dirección</label>
+<input [(ngModel)]="address" placeholder="Ej: Cra 10 #20-30" />
+
+<button (click)="pay()" [disabled]="loading">
+  {{ loading ? 'Procesando...' : 'Pagar' }}
+</button>

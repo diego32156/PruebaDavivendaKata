@@ -1,0 +1,14 @@
+<h2>Carrito</h2>
+
+<div *ngIf="(items$ | async)?.length === 0">Tu carrito está vacío</div>
+
+<div *ngFor="let i of (items$ | async)">
+  <b>{{ i.product.name }}</b> - ${{ i.product.price }}
+  <input type="number" [value]="i.qty" min="1" (change)="update(i.product.id, $any($event.target).value)" />
+  <button (click)="remove(i.product.id)">Eliminar</button>
+</div>
+
+<hr />
+<p><b>Total:</b> ${{ total() }}</p>
+
+<a routerLink="/checkout">Ir a checkout</a>
